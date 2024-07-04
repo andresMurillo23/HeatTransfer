@@ -12,12 +12,15 @@
 std::string format_time(const time_t seconds) {
   char text[48];  // YYYY/MM/DD hh:mm:ss
   const std::tm& gmt = * std::gmtime(&seconds);
-  snprintf(text, sizeof(text), "%04d/%02d/%02d\t%02d:%02d:%02d", gmt.tm_year + 1900, gmt.tm_mon + 1, gmt.tm_mday, gmt.tm_hour, gmt.tm_min, gmt.tm_sec);
+  snprintf(text, sizeof(text), "%04d/%02d/%02d\t%02d:%02d:%02d",
+    gmt.tm_year + 1900, gmt.tm_mon + 1, gmt.tm_mday, gmt.tm_hour, gmt.tm_min,
+      gmt.tm_sec);
   return text;
 }
 
 // Function to read the work file
-int read_work_file(const std::string& filePath, std::vector<SimulationInfo>& simulationInfo) {
+int read_work_file(const std::string& filePath,
+  std::vector<SimulationInfo>& simulationInfo) {
   std::ifstream inputFile(filePath);
 
   if (!inputFile) {
@@ -77,7 +80,8 @@ int read_plate(SimulationInfo& simulationInfo) {
   file.read(reinterpret_cast<char*>(&simulationInfo.rows), sizeof(size_t));
   file.read(reinterpret_cast<char*>(&simulationInfo.columns), sizeof(size_t));
 
-  std::vector<std::vector<double>> tempMatrix(simulationInfo.rows, std::vector<double>(simulationInfo.columns));
+  std::vector<std::vector<double>> tempMatrix(simulationInfo.rows,
+    std::vector<double>(simulationInfo.columns));
 
   for (size_t i = 0; i < simulationInfo.rows; ++i) {
     for (size_t j = 0; j < simulationInfo.columns; ++j) {
@@ -91,4 +95,41 @@ int read_plate(SimulationInfo& simulationInfo) {
   simulationInfo.previousPlate = tempMatrix;
 
   return EXIT_SUCCESS;
+}
+
+// esto sera como le main 
+int prepare_simulation(SimulationInfo& SimulationInfo) {
+  SimulationInfo.rows = 0;
+  SimulationInfo.columns = 0;
+  SimulationInfo.currentPlate.clear();
+  SimulationInfo.previousPlate.clear();
+
+  if (read_plate(SimulationInfo) != EXIT_SUCCESS) {
+    // imprimir error de lectura despues
+    return EXIT_FAILURE;
+  }
+  
+  // TODO empezar la simulacion de calor
+  
+  // TODO escribir en el archivo 
+
+  return EXIT_SUCCESS;
+
+}
+
+int64_t start_simulation(SimulationInfo& simulationInfo) {
+
+}
+
+void calculate_temperature(size_t row, size_t col,
+  SimulationInfo& simulationInfo) {
+
+}
+
+bool is_temperature_equilibrated(const SimulationInfo& simulationInfo) {
+
+}
+
+void copy_future_to_previous(SimulationInfo& simulationInfo) {
+
 }
