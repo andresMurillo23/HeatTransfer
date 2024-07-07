@@ -1,4 +1,4 @@
-// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
 #include <cmath>
 #include <fstream>
@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <utility>
 #include <string>
 #include <ctime>
 #include "heatSimulation.hpp"

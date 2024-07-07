@@ -13,4 +13,8 @@ También es posible ver el pseudocódigo accediendo a estas direcciones:
 - [Pseudocódigo de Heat Trasfer](Pseudocode/heat_transfer_sim.pseudo)
 - [Pseudocódigo del main](Pseudocode/main.pseudo)
 
+## Tiempos de ejecución
+
+Para visualizacion de speedup y eficiencia de la las implementaciones [times](Diagrams/heat_execution_times.ods)
+
 Para una vista más general del problema, ver el [README principal](../README.md).

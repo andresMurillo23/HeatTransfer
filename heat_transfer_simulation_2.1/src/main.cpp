@@ -1,15 +1,15 @@
-// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
-
+#include <omp.h>
 #include <iostream>
 #include <vector>
-#include <omp.h>
 #include <sstream>
 #include <chrono>
 #include "heatSimulation.hpp"
 
 void print_usage(const char* program_name) {
-  std::cerr << "Usage: " << program_name << " <path_to_job_file> [<num_threads>]" << std::endl;
+  std::cerr << "Usage: " << program_name <<
+    " <path_to_job_file> [<num_threads>]" << std::endl;
 }
 
 int main(int argc, char *argv[]) {
@@ -42,7 +42,8 @@ int main(int argc, char *argv[]) {
   std::vector<std::string> error_messages(simulationInfo.size());
 
   #pragma omp parallel for schedule(dynamic) num_threads(numThreads) \
-    default(none) shared(simulationInfo, all_simulations_success, output_messages, error_messages)
+    default(none) shared(simulationInfo, all_simulations_success, \
+    output_messages, error_messages)
   for (size_t i = 0; i < simulationInfo.size(); ++i) {
     std::stringstream ss;
     ss << "Preparing simulation for: " << simulationInfo[i].binary << std::endl;
@@ -50,7 +51,8 @@ int main(int argc, char *argv[]) {
 
     if (prepare_simulation(simulationInfo[i]) != EXIT_SUCCESS) {
       std::stringstream ss_err;
-      ss_err << "Failed to prepare simulation for: " << simulationInfo[i].binary << std::endl;
+      ss_err << "Failed to prepare simulation for: " <<
+        simulationInfo[i].binary << std::endl;
       error_messages[i] = ss_err.str();
       all_simulations_success = false;
     }
@@ -73,12 +75,14 @@ int main(int argc, char *argv[]) {
 
   auto end_time = std::chrono::high_resolution_clock::now();
   std::chrono::duration<double> duration = end_time - start_time;
-  std::cout << "Total execution time: " << duration.count() << " seconds." << std::endl;
+  std::cout << "Total execution time: " << duration.count() << " seconds." <<
+    std::endl;
 
   if (all_simulations_success) {
     std::cout << "All simulations completed successfully." << std::endl;
   } else {
-    std::cerr << "Some simulations failed. Check the logs for more details." << std::endl;
+    std::cerr << "Some simulations failed. Check the logs for more details." <<
+      std::endl;
     return EXIT_FAILURE;
   }
 

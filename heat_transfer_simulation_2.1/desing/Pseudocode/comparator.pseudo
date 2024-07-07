@@ -47,4 +47,3 @@ procedure compare_files(file1Path, file2Path, epsilon) -> int do
   print "Files are similar within the given epsilon"
   return EXIT_SUCCESS
 end
-

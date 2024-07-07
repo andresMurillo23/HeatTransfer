@@ -1,4 +1,4 @@
-// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
 #ifndef HEATSIMULATION_HPP
 #define HEATSIMULATION_HPP
@@ -12,7 +12,7 @@
  */
 typedef struct SimulationInfo {
   std::string path; /**< Ruta del archivo de simulación. */
-  std::string directory; /**< Directorio que contiene el archivo de simulación.*/
+  std::string directory; /**< Dir que contiene el archivo de simulación.*/
   std::string binary; /**< Nombre del archivo binario. */
   double thermalDiffusivity = 0; /**< Coeficiente de difusividad térmica. */
   size_t rows = 0; /**< Número de filas en la placa. */
@@ -21,8 +21,8 @@ typedef struct SimulationInfo {
   double time = 0; /**< Paso de tiempo para la simulación. */
   double epsilon = 0; /**< Valor epsilon para la verificación de equilibrio. */
   size_t state = 0; /**< Estado actual de la simulación. */
-  std::vector<std::vector<double>> previousPlate; /**< Estado previo de la placa.*/
-  std::vector<std::vector<double>> currentPlate; /**< Estado actual de la placa. */
+  std::vector<std::vector<double>> previousPlate; /**< Est. previo de placa.*/
+  std::vector<std::vector<double>> currentPlate; /**< Est. actual de placa. */
 } SimulationInfo_t;
 
 /**

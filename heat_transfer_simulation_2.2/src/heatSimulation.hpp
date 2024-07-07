@@ -1,4 +1,4 @@
-// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
 
 #ifndef HEATSIMULATION_HPP
@@ -12,20 +12,18 @@
  * @brief Estructura que contiene la información de simulación.
  */
 typedef struct SimulationInfo {
-  std::string path; ///< Ruta del archivo binario de la placa.
-  std::string directory; ///< Directorio de trabajo para la simulación.
-  std::string binary; ///< Nombre del archivo binario de la placa.
-  double thermalDiffusivity = 0; ///< Difusividad térmica del material.
-  size_t rows = 0; ///< Número de filas en la placa.
-  size_t columns = 0; ///< Número de columnas en la placa.
-  double dimensions = 0; ///< Dimensiones físicas de la placa.
-  double time = 0; ///< Intervalo de tiempo para la simulación.
-  double epsilon = 0; ///< Valor de epsilon para la equilibración térmica.
-  size_t state = 0; ///< Estado actual de la simulación.
-  ///< Placa anterior (estado previo).
-  std::vector<std::vector<double>> previousPlate;
-  ///< Placa actual (estado actual). 
-  std::vector<std::vector<double>> currentPlate;
+  std::string path;  // Ruta del archivo binario de la placa.
+  std::string directory;  // Directorio de trabajo para la simulación.
+  std::string binary;  // Nombre del archivo binario de la placa.
+  double thermalDiffusivity = 0;  // Difusividad térmica del material.
+  size_t rows = 0;  // Número de filas en la placa.
+  size_t columns = 0;  // Número de columnas en la placa.
+  double dimensions = 0;  // Dimensiones físicas de la placa.
+  double time = 0;  // Intervalo de tiempo para la simulación.
+  double epsilon = 0;  // Valor de epsilon para la equilibración térmica.
+  size_t state = 0;  // Estado actual de la simulación.
+  std::vector<std::vector<double>> previousPlate;  // Placa anterior.
+  std::vector<std::vector<double>> currentPlate;  // Placa actual
 } SimulationInfo_t;
 
 /**
@@ -153,4 +151,4 @@ std::vector<char> serialize_simulation_info
 std::vector<SimulationInfo_t> deserialize_simulation_info
   (const std::vector<char>& buffer);
 
-#endif // HEATSIMULATION_HPP
+#endif  // HEATSIMULATION_HPP

@@ -1,4 +1,4 @@
-// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
 #include <cmath>
 #include <fstream>
@@ -9,6 +9,7 @@
 #include <string>
 #include <cstring>
 #include <ctime>
+#include <utility>
 #include "heatSimulation.hpp"
 
 std::string format_time(const time_t seconds) {
@@ -204,28 +205,44 @@ bool is_temperature_equilibrated(SimulationInfo_t& simulationInfo) {
 }
 
 // Add serialize and deserialize functions
-std::vector<char> serialize_simulation_info(const std::vector<SimulationInfo_t>& simulationInfo) {
+std::vector<char> serialize_simulation_info(const
+  std::vector<SimulationInfo_t>& simulationInfo) {
   std::vector<char> buffer;
   for (const auto& info : simulationInfo) {
     size_t path_length = info.path.size();
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&path_length), reinterpret_cast<const char*>(&path_length) + sizeof(path_length));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&path_length),
+      reinterpret_cast<const char*>(&path_length) + sizeof(path_length));
     buffer.insert(buffer.end(), info.path.begin(), info.path.end());
 
     size_t directory_length = info.directory.size();
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&directory_length), reinterpret_cast<const char*>(&directory_length) + sizeof(directory_length));
+    buffer.insert(buffer.end(),
+      reinterpret_cast<const char*>(&directory_length),
+        reinterpret_cast<const char*>(&directory_length) +
+        sizeof(directory_length));
     buffer.insert(buffer.end(), info.directory.begin(), info.directory.end());
 
     size_t binary_length = info.binary.size();
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&binary_length), reinterpret_cast<const char*>(&binary_length) + sizeof(binary_length));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&binary_length),
+      reinterpret_cast<const char*>(&binary_length) + sizeof(binary_length));
     buffer.insert(buffer.end(), info.binary.begin(), info.binary.end());
 
-    buffer.insert(buffer.end(),reinterpret_cast<const char*>(&info.thermalDiffusivity), reinterpret_cast<const char*>(&info.thermalDiffusivity) + sizeof(info.thermalDiffusivity));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.rows), reinterpret_cast<const char*>(&info.rows) + sizeof(info.rows));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.columns), reinterpret_cast<const char*>(&info.columns) + sizeof(info.columns));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.dimensions), reinterpret_cast<const char*>(&info.dimensions) + sizeof(info.dimensions));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.time), reinterpret_cast<const char*>(&info.time) + sizeof(info.time));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.epsilon), reinterpret_cast<const char*>(&info.epsilon) + sizeof(info.epsilon));
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.state), reinterpret_cast<const char*>(&info.state) + sizeof(info.state));
+    buffer.insert(buffer.end(),
+    reinterpret_cast<const char*>(&info.thermalDiffusivity),
+      reinterpret_cast<const char*>(&info.thermalDiffusivity) +
+      sizeof(info.thermalDiffusivity));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.rows),
+      reinterpret_cast<const char*>(&info.rows) + sizeof(info.rows));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.columns),
+      reinterpret_cast<const char*>(&info.columns) + sizeof(info.columns));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.dimensions),
+      reinterpret_cast<const char*>(&info.dimensions) +
+        sizeof(info.dimensions));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.time),
+      reinterpret_cast<const char*>(&info.time) + sizeof(info.time));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.epsilon),
+      reinterpret_cast<const char*>(&info.epsilon) + sizeof(info.epsilon));
+    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.state),
+      reinterpret_cast<const char*>(&info.state) + sizeof(info.state));
   }
   return buffer;
 }

@@ -4,7 +4,7 @@
 
 El programa simula la transferencia de calor y el equilibrio térmico en una lámina, representada como una matriz bidimensional con R filas y C columnas. Cada celda de la matriz tiene una temperatura que puede variar con el tiempo.
 
-![Image](images/proy2.svg)
+![Image](common/images/proy2.svg)
 
 La fórmula para actualizar la temperatura $T_{i,j}^{k+1}$ de una celda en el siguiente estado es:
 
@@ -24,7 +24,7 @@ La transferencia de energía se rige por:
 
 La simulación continúa hasta alcanzar el equilibrio térmico, determinado por $\epsilon$.
 
-Para más detalles [enunciado del profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/concurrente/2022b/proyectos/heat/).
+Para más detalles ver el [enunciado del profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/concurrente/2022b/proyectos/heat/).
 
 ## Integrantes
 

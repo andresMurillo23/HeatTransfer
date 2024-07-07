@@ -1,3 +1,5 @@
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
+// Isabella Rodriguez>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
@@ -6,6 +8,7 @@
 #include <vector>
 #include <string>
 #include <ctime>
+#include <utility>
 #include "heatSimulation.hpp"
 
 std::string format_time(const time_t seconds) {
