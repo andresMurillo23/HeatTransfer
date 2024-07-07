@@ -2,7 +2,7 @@ procedure print_usage(program_name) do
   print "Usage: " program_name " <file1> <file2> <epsilon>"
 end
 
-procedure read_plate(path, rows, columns, plate) -> bool do
+procedure read_plate(path, rows, columns, plate) do
   open binary file at path
   if fail to open do
     return false
@@ -16,7 +16,7 @@ procedure read_plate(path, rows, columns, plate) -> bool do
   return true
 end
 
-procedure compare_files(file1Path, file2Path, epsilon) -> int do
+procedure compare_files(file1Path, file2Path, epsilon) do
   size_t rows1, columns1, rows2, columns2
   matrix of double plate1, plate2
 

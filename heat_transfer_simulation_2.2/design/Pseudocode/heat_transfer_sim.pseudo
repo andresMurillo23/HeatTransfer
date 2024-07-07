@@ -13,12 +13,12 @@ structure SimulationInfo
   matrix of double currentPlate
 ;
 
-procedure format_time(seconds) -> string do
+procedure format_time(seconds) do
   initialize gmt with the GMT time of seconds
   return formatted string as "YYYY/MM/DD hh:mm:ss" using gmt
 end
 
-procedure write_report_file(simulationInfo) -> int do
+procedure write_report_file(simulationInfo) do
   open output file "output.txt"
   if fail to open do
     print "Error opening output file"
@@ -33,7 +33,7 @@ procedure write_report_file(simulationInfo) -> int do
   return EXIT_SUCCESS
 end
 
-procedure read_work_file(filePath, simulationInfo) -> int do
+procedure read_work_file(filePath, simulationInfo) do
   open input file filePath
   if fail to open do
     print "Error opening input file"
@@ -50,7 +50,7 @@ procedure read_work_file(filePath, simulationInfo) -> int do
   return EXIT_SUCCESS
 end
 
-procedure parse_line(simulationInfo, line) -> bool do
+procedure parse_line(simulationInfo, line) do
   initialize ss with line
   initialize fields as empty list
   while read field from ss do
@@ -71,7 +71,7 @@ procedure calculate_temperature(row, col, simulationInfo) do
   set simulationInfo.currentPlate[row][col] using sum_neighbors, lost_energy and factor
 end
 
-procedure read_plate(simulationInfo) -> int do
+procedure read_plate(simulationInfo) do
   open binary file simulationInfo.path
   if fail to open do
     print "Error: Could not read plate"
@@ -87,7 +87,7 @@ procedure read_plate(simulationInfo) -> int do
   return EXIT_SUCCESS
 end
 
-procedure write_plate(simulationInfo) -> int do
+procedure write_plate(simulationInfo) do
   generate path using simulationInfo.path and simulationInfo.state
   open binary file path
   if fail to open do
@@ -102,7 +102,7 @@ procedure write_plate(simulationInfo) -> int do
   return EXIT_SUCCESS
 end
 
-procedure prepare_simulation(simulationInfo) -> int do
+procedure prepare_simulation(simulationInfo) do
   if read_plate(simulationInfo) is not EXIT_SUCCESS do
     print "Error reading binary file"
     return EXIT_FAILURE
@@ -115,7 +115,7 @@ procedure prepare_simulation(simulationInfo) -> int do
   return EXIT_SUCCESS
 end
 
-procedure start_simulation(simulationInfo) -> int64_t do
+procedure start_simulation(simulationInfo) do
   while true do
     increment simulationInfo.state
     for each row from 1 to rows - 1 do
@@ -131,7 +131,7 @@ procedure start_simulation(simulationInfo) -> int64_t do
   return simulationInfo.state
 end
 
-procedure is_temperature_equilibrated(simulationInfo) -> bool do
+procedure is_temperature_equilibrated(simulationInfo) do
   for each row from 1 to rows - 1 do
     for each col from 1 to columns - 1 do
       if temperature difference is greater than epsilon do
@@ -142,7 +142,7 @@ procedure is_temperature_equilibrated(simulationInfo) -> bool do
   return true
 end
 
-procedure serialize_simulation_info(simulationInfo) -> vector of char do
+procedure serialize_simulation_info(simulationInfo) do
   initialize buffer as empty vector of char
   for each info in simulationInfo do
     add length of path and path to buffer
@@ -153,7 +153,7 @@ procedure serialize_simulation_info(simulationInfo) -> vector of char do
   return buffer
 end
 
-procedure deserialize_simulation_info(buffer) -> vector of SimulationInfo do
+procedure deserialize_simulation_info(buffer) do
   initialize simulationInfo as empty vector
   initialize offset as 0
   while offset < size of buffer do

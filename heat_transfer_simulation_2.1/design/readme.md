@@ -20,6 +20,8 @@ También es posible ver el pseudocódigo accediendo a estas direcciones:
 
 ## Tiempos de ejecución
 
-Para visualizacion de speedup y eficiencia de la las implementaciones [times](Diagrams/heat_execution_times.ods)
+Para visualizacion de speedup y eficiencia de la las implementaciones [times](Diagrams/execution_times/heat_execution_times.ods)
 
-Para una vista más general del problema, ver el [README principal](../README.md).
+---
+
+Para una vista más general del problema, ver el [README principal](/README.md).

@@ -2,7 +2,7 @@ procedure print_usage(program_name) do
   print "Usage: " program_name " <path_to_job_file> [<num_threads>]"
 end
 
-procedure receiveStates(simulationInfo) -> int do
+procedure receiveStates(simulationInfo) do
   int total_simulations = size of simulationInfo
   int process_count
   MPI_Comm_size(MPI_COMM_WORLD, process_count)
@@ -23,7 +23,7 @@ procedure receiveStates(simulationInfo) -> int do
   return error
 end
 
-procedure main(argc, argv) -> int do
+procedure main(argc, argv) do
   if argc < 2 do
     print_usage(argv[0])
     return EXIT_FAILURE

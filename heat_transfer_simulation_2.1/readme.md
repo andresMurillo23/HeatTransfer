@@ -23,7 +23,7 @@ bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
 
 #### Para compilar programa de pruebas
 
-Para realizar la compilacion de ```comparator program``` se debe verificar que el makfile tenga eso
+Para realizar la compilacion de ```comparator program``` se debe verificar que el makfile contenga la siguiente línea
 
 ```sh
 SRC=comparatorProgram
@@ -47,7 +47,7 @@ bin/heat_transfer_simulation_2.1 tests/job001/plate001-2.bin tests/job001b/plate
 
 #### Para compilar simulacion con omp
 
-Para realizar la compilacion de ```omp``` se debe verificar que el makfile tenga eso
+Para realizar la compilacion de ```omp``` se debe verificar que el makfile contenga la siguiente línea
 
 ```sh
 FLAGS=$(strip -Wall -Wextra -fopenmp $(DEFS))
@@ -121,7 +121,7 @@ Despues de realzar las pruebas, con el `job010.txt` se obtuvieron los siguientes
 
 ### Análisis del Gráfico de Comparación de Rendimiento
 
-![image](desing/Diagrams/graph2.svg)
+![image](design/Diagrams/graph2.svg)
 
 El gráfico muestra una comparación del rendimiento de dos implementaciones del problema de las sumas de Goldbach: Serial y Concurrente OpenMP. Las métricas comparadas son el speedup y la eficiencia.
 
@@ -152,4 +152,4 @@ Este análisis proporciona una visión clara de las fortalezas y debilidades de 
 
 ## Readme especifico
 
-Para comprender de una mejor forma el problema se puede ver el [README de diseño](design/readme.md)
+Para comprender de una mejor forma el problema se puede ver el [README de diseño](/heat_transfer_simulation_2.1/design/readme.md)

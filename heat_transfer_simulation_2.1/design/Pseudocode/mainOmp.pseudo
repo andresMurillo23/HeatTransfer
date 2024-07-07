@@ -2,7 +2,7 @@ procedure print_usage(program_name) do
     print "Usage: " program_name " <path_to_job_file> [<num_threads>]"
   end
   
-procedure main(argc, argv) -> int do
+procedure main(argc, argv) do
     if argc != 2 and argc != 3 do
       print_usage(argv[0])
       return EXIT_FAILURE
@@ -31,7 +31,7 @@ procedure main(argc, argv) -> int do
     vector of string output_messages of size simulationInfo.size
     vector of string error_messages of size simulationInfo.size
   
-    #pragma omp parallel for schedule(dynamic) num_threads(numThreads) shared(simulationInfo, all_simulations_success, output_messages, error_messages)
+    declare pragma omp
     for i from 0 to simulationInfo.size - 1 do
       stringstream ss
       ss << "Preparing simulation for: " << simulationInfo[i].binary

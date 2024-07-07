@@ -2,7 +2,7 @@ procedure print_usage(program_name) do
   print "Usage: " program_name " <path_to_job_file>"
 end
 
-procedure main(argc, argv) -> int do
+procedure main(argc, argv) do
   if argc != 2 do
     print_usage(argv[0])
     return EXIT_FAILURE

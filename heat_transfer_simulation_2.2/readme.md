@@ -12,7 +12,7 @@ Este programa está escrito en C, asegurando compatibilidad y rendimiento. Para 
 
 [MakeFile Profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/misc/Makefile)
 
-Para realizar la compilacion de ```mpi``` se debe verificar que el makfile tenga eso
+Para realizar la compilacion de ```mpi``` se debe verificar que el makfile contenga la siguiente línea
 
 ```sh
 CC=mpicc#= compiler
@@ -137,4 +137,4 @@ Este análisis proporciona una visión clara de las fortalezas y debilidades de 
 
 ## Readme especifico
 
-Para comprender de una mejor forma el problema se puede ver el [README de diseño](design/readme.md)
+Para comprender de una mejor forma el problema se puede ver el [README de diseño](/heat_transfer_simulation_2.2/design/readme.md)
