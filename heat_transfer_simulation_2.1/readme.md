@@ -17,34 +17,6 @@ Este programa está escrito en C, asegurando compatibilidad y rendimiento. Para 
 
 [MakeFile Profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/misc/Makefile)
 
-```sh
-bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
-```
-
-#### Para compilar programa de pruebas
-
-Para realizar la compilacion de ```comparator program``` se debe verificar que el makfile contenga la siguiente línea
-
-```sh
-SRC=comparatorProgram
-```
-
-Descripción de los Parámetros
-
-1. Archivo .bin que se desea comparar
-2. Archivo .bin que se desea comparar
-3. Epsilon para problemas de precisión que presenta la aritmética flotante
-
-Abra la ruta del archivo desde la terminal, escriba los siguientes comandos:
-
-```sh
-make
-```
-
-```sh
-bin/heat_transfer_simulation_2.1 tests/job001/plate001-2.bin tests/job001b/plate001-2.bin 1e-6
-```
-
 #### Para compilar simulacion con omp
 
 Para realizar la compilacion de ```omp``` se debe verificar que el makfile contenga la siguiente línea
@@ -70,6 +42,12 @@ En caso de querer correr el programa con un número de hilos especifico debe ser
 
 ```sh
 bin/heat_transfer_simulation_2.1 tests/job001/job001.txt 5
+```
+
+En caso de querer correr el programa con cantidad de CPU disponibles en el equipo debe ser de la siguiente forma:
+
+```sh
+bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
 ```
 
 ### Salida
@@ -146,10 +124,14 @@ El análisis muestra que la implementación Concurrente OpenMP ofrece una mejora
 
 Este análisis proporciona una visión clara de las fortalezas y debilidades de la implementación Concurrente OpenMP en comparación con la implementación Serial, guiando la elección de la implementación adecuada según las necesidades específicas de rendimiento y eficiencia.
 
+## Programa de pruebas
+
+Para ejecucion del programa de pruebas de la sección 1.3.2 se puede observar [README de programa de pruebas](/analyzer/readme.md)
+
 ### Referencias
 
 ‌[GeeksforGeeks. (2017, October 27). Basics of File Handling in C. GeeksforGeeks; GeeksforGeeks.](https://www.geeksforgeeks.org/basics-file-handling-c/)
 
 ## Readme especifico
 
-Para comprender de una mejor forma el problema se puede ver el [README de diseño](/heat_transfer_simulation_2.1/design/readme.md)
+Para comprender de una mejor forma el problema se puede observar el [README de diseño](/heat_transfer_simulation_2.1/design/readme.md)

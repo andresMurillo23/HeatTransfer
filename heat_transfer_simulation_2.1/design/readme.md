@@ -16,8 +16,6 @@ También es posible ver el pseudocódigo accediendo a estas direcciones:
 
 - [Pseudocodigo de Main OMP](Pseudocode/mainOmp.pseudo)
 
-- [Pseudocodigo programa comparador](Pseudocode/comparator.pseudo)
-
 ## Tiempos de ejecución
 
 Para visualizacion de speedup y eficiencia de la las implementaciones [times](Diagrams/execution_times/heat_execution_times.ods)

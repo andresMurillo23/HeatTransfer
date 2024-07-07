@@ -97,7 +97,7 @@ Despues de realzar las pruebas, con el `job010.txt` se obtuvieron los siguientes
 
 ### Análisis del Gráfico de Comparación de Rendimiento
 
-![image](desing/Diagrams/graph.svg)
+![image](design/Diagrams/graph.svg)
 
 El gráfico presenta una comparación del rendimiento de diferentes implementaciones del problema de las sumas de Goldbach utilizando tres enfoques: Concurrente OpenMP, Distribuida MPI y una implementación Híbrida que combina OpenMP y MPI. Las métricas comparadas son el speedup y la eficiencia.
 
