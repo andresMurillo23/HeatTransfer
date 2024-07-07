@@ -1,0 +1,42 @@
+TIEMPOS DE EJECUCION CASO 10
+
+Serial
+
+Opening file: tests/job010/job010.txt
+Preparing simulation for: plate011.bin
+Preparing simulation for: plate018.bin
+Preparing simulation for: plate012.bin
+Preparing simulation for: plate013.bin
+Preparing simulation for: plate014.bin
+Preparing simulation for: plate015.bin
+Preparing simulation for: plate016.bin
+Preparing simulation for: plate017.bin
+Preparing simulation for: plate018.bin
+Output generated in folder: tests/job010/
+Total execution time: 1645.44 seconds.
+All simulations completed successfully
+
+OMP 
+
+Opening file: tests/job010/job010.txt
+Preparing simulation for: plate011.bin
+Preparing simulation for: plate018.bin
+Preparing simulation for: plate012.bin
+Preparing simulation for: plate013.bin
+Preparing simulation for: plate014.bin
+Preparing simulation for: plate015.bin
+Preparing simulation for: plate016.bin
+Preparing simulation for: plate017.bin
+Preparing simulation for: plate018.bin
+Output generated in folder: tests/job010/
+Total execution time: 597.727 seconds.
+All simulations completed successfully.
+
+HIBRIDA
+
+Output generated in folder: tests/job010/
+Total execution time: 609.545 seconds.
+Process 0 preparing simulation for: plate011.bin
+Process 0 preparing simulation for: plate018.bin
+Process 0 preparing simulation for: plate012.bin
+All simulations completed successfully.

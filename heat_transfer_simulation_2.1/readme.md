@@ -17,6 +17,24 @@ Para mas informacion sobre la descripcion del problema:
 bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
 ```
 
+Para compilar programa de pruebas
+
+- Cambiar en el makefile
+
+SRC=comparatorProgram
+
+- Despues ejecutar
+
+Argumentos
+
+1. Archivo .bin que se desea comparar
+2. Archivo .bin que se desea comparar
+3. Epsilon para problemas de precisión que presenta la aritmética flotante
+
+```sh
+bin/heat_transfer_simulation_2.1 tests/job001/plate001-2.bin tests/job001b/plate001-2.bin 1e-6
+```
+
 ### Salida
 
 ```sh
