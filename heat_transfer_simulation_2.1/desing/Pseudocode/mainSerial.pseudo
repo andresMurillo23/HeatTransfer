@@ -1,0 +1,50 @@
+procedure print_usage(program_name) do
+  print "Usage: " program_name " <path_to_job_file>"
+end
+
+procedure main(argc, argv) -> int do
+  if argc != 2 do
+    print_usage(argv[0])
+    return EXIT_FAILURE
+  end
+
+  vector of SimulationInfo_t simulationInfo
+  string workFilePath = argv[1]
+
+  print "Opening file: " workFilePath
+
+  if read_work_file(workFilePath, simulationInfo) == EXIT_FAILURE do
+    print "Failed to read work file: " workFilePath
+    return EXIT_FAILURE
+  end
+
+  start_time = current time
+
+  bool all_simulations_success = true
+
+  for each info in simulationInfo do
+    print "Preparing simulation for: " info.binary
+    if prepare_simulation(info) != EXIT_SUCCESS do
+      print "Failed to prepare simulation for: " info.binary
+      all_simulations_success = false
+    end
+  end
+
+  if write_report_file(simulationInfo) == EXIT_FAILURE do
+    print "Failed to write simulation report"
+    return EXIT_FAILURE
+  end
+
+  end_time = current time
+  duration = end_time - start_time
+  print "Total execution time: " duration.count() " seconds."
+
+  if all_simulations_success do
+    print "All simulations completed successfully."
+  else
+    print "Some simulations failed. Check the logs for more details."
+    return EXIT_FAILURE
+  end
+
+  return EXIT_SUCCESS
+end

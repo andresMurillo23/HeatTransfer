@@ -1,58 +1,6 @@
-// #include <iostream>
-// #include <vector>
-// #include <chrono>
-// #include "heatSimulation.hpp"
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Isabella Rodriguez>
 
-// void print_usage(const char* program_name) {
-//   std::cerr << "Usage: " << program_name << " <path_to_job_file>" << std::endl;
-// }
-
-// int main(int argc, char *argv[]) {
-//   if (argc != 2) {
-//     print_usage(argv[0]);
-//     return EXIT_FAILURE;
-//   }
-
-//   std::vector<SimulationInfo_t> simulationInfo;
-//   std::string workFilePath = argv[1];
-
-//   std::cout << "Opening file: " << workFilePath << std::endl;
-
-//   if (read_work_file(workFilePath, simulationInfo) == EXIT_FAILURE) {
-//     std::cerr << "Failed to read work file: " << workFilePath << std::endl;
-//     return EXIT_FAILURE;
-//   }
-
-//   auto start_time = std::chrono::high_resolution_clock::now();
-
-//   bool all_simulations_success = true;
-
-//   for (auto& info : simulationInfo) {
-//     std::cout << "Preparing simulation for: " << info.binary << std::endl;
-//     if (prepare_simulation(info) != EXIT_SUCCESS) {
-//       std::cerr << "Failed to prepare simulation for: " << info.binary << std::endl;
-//       all_simulations_success = false;
-//     }
-//   }
-
-//   if (write_report_file(simulationInfo) == EXIT_FAILURE) {
-//     std::cerr << "Failed to write simulation report" << std::endl;
-//     return EXIT_FAILURE;
-//   }
-
-//   auto end_time = std::chrono::high_resolution_clock::now();
-//   std::chrono::duration<double> duration = end_time - start_time;
-//   std::cout << "Total execution time: " << duration.count() << " seconds." << std::endl;
-
-//   if (all_simulations_success) {
-//     std::cout << "All simulations completed successfully." << std::endl;
-//   } else {
-//     std::cerr << "Some simulations failed. Check the logs for more details." << std::endl;
-//     return EXIT_FAILURE;
-//   }
-
-//   return EXIT_SUCCESS;
-// }
 #include <iostream>
 #include <vector>
 #include <omp.h>
@@ -136,3 +84,5 @@ int main(int argc, char *argv[]) {
 
   return EXIT_SUCCESS;
 }
+
+

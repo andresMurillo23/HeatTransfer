@@ -7,7 +7,7 @@ La sección 1.3.3 de la implementación aborda la mejora del rendimiento mediant
 La combinación de la versión secuencial y la implementación concurrente con OpenMP permite abordar eficazmente el problema de Transferencia de Calor, maximizando el uso de recursos computacionales disponibles y optimizando el tiempo de ejecución global del sistema.
 
 Para mas informacion sobre la descripcion del problema:
-[readme principal](/README.md)
+[README principal](/README.md)
 
 ## Manual de usuario
 
@@ -49,6 +49,30 @@ Output generated in folder: tests/job001/
 All simulations completed successfully.
 ```
 
+### Ejemplos de uso
+
+Entrada esperada:
+
+```sh
+plate001.bin  1200  127  1000  2
+plate001.bin  1200  127  1000  1.5
+plate001.bin  1200  127  1000  1
+plate001.bin  1200  127  1000  0.1
+plate002.bin    60 0.08   450  0.075
+plate002.bin    60 0.08   450  0.0000075
+```
+
+Salida esperada:
+
+```sh
+plate001.bin    1200    127 1000    2   2   0000/00/00 00:40:00
+plate001.bin    1200    127 1000    1.5 3   0000/00/00 01:00:00
+plate001.bin    1200    127 1000    1   4   0000/00/00 01:20:00
+plate001.bin    1200    127 1000    0.1 11  0000/00/00 03:40:00
+plate002.bin    60  0.08 450 0.075   1   0000/00/00 00:01:00
+plate002.bin    60  0.08 450 7.5e-06 2904458 0005/06/09 23:38:00
+```
+
 ## Prubas
 
 ### Memcheck
@@ -83,4 +107,4 @@ Para la medicion de tiempos para analizar el rendimiento de la version serial e 
 
 ## Referencias
 
-agregar ref a geeks for geeks
+‌[GeeksforGeeks. (2017, October 27). Basics of File Handling in C. GeeksforGeeks; GeeksforGeeks.](https://www.geeksforgeeks.org/basics-file-handling-c/)

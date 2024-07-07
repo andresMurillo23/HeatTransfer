@@ -1,0 +1,133 @@
+procedure print_usage(program_name)
+  print "Usage: " program_name " <path_to_job_file> [<num_threads>]"
+
+procedure main(argc, argv)
+  if argc < 2 then
+    print_usage(argv[0])
+    return 1
+  end if
+
+  numThreads = determine_num_threads(argc, argv)
+
+  start_timer()
+
+  if initialize_mpi(argc, argv) != MPI_SUCCESS then
+    print "Error: Unable to initialize MPI."
+    return EXIT_FAILURE
+  end if
+
+  MPI_Comm_size(MPI_COMM_WORLD, &process_count)
+  MPI_Comm_rank(MPI_COMM_WORLD, &process_number)
+
+  if process_number == 0 then
+    if read_work_file(argv[1], simulationInfo) == EXIT_FAILURE then
+      print "Error: Failed to read work file: " argv[1]
+      MPI_Finalize()
+      return EXIT_FAILURE
+    end if
+
+    buffer = serialize_simulation_info(simulationInfo)
+  end if
+
+  MPI_Bcast(buffer_size, MPI_INT, 0, MPI_COMM_WORLD)
+  MPI_Bcast(buffer.data(), buffer_size, MPI_BYTE, 0, MPI_COMM_WORLD)
+
+  if process_number != 0 then
+    simulationInfo = deserialize_simulation_info(buffer)
+  end if
+
+  total_simulations = simulationInfo.size()
+  simulations_per_process = (total_simulations + process_count - 1) / process_count
+
+  start_index = process_number * simulations_per_process
+  end_index = min(start_index + simulations_per_process, total_simulations)
+
+  all_simulations_success = true
+  output_messages = new empty vector of strings
+  error_messages = new empty vector of strings
+
+    // pragma omp
+  for i = start_index to end_index - 1 do
+    prepare_simulation(simulationInfo[i])
+    if prepare_simulation(simulationInfo[i]) != EXIT_SUCCESS then
+      all_simulations_success = false
+    end if
+    output_messages[i] = "Process " + process_number + 
+    " preparing simulation for: " + simulationInfo[i].binary
+    error_messages[i] = "Process " + process_number + 
+    " failed to prepare simulation for: " + simulationInfo[i].binary
+  end for
+
+  if process_number == 0 then
+    if receiveStates(simulationInfo) == EXIT_FAILURE then
+      all_simulations_success = false
+    end if
+    if write_report_file(simulationInfo) == EXIT_FAILURE then
+      print "Error: Failed to write simulation report."
+      MPI_Finalize()
+      return EXIT_FAILURE
+    end if
+  else
+    for i = start_index to end_index - 1 do
+      MPI_Send
+      if MPI_Send != MPI_SUCCESS then
+        print "Error: Unable to send state count."
+        all_simulations_success = false
+      end if
+    end for
+  end if
+
+  MPI_Barrier
+
+  end_timer()
+  calculate_total_duration()
+  MPI_Reduce(local_duration, total_duration, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD)
+
+  if process_number == 0 then
+    print "Total execution time: " total_duration " seconds."
+
+    for message in output_messages do
+      if message not empty then
+        print message
+      end if
+    end for
+
+    for error_message in error_messages do
+      if error_message not empty then
+        print error_message
+      end if
+    end for
+
+    if all_simulations_success then
+      print "All simulations completed successfully."
+    else
+      print "Some simulations failed. Check the logs for more details."
+      return EXIT_FAILURE
+    end
+  end
+
+  MPI_Finalize()
+  return EXIT_SUCCESS
+
+end procedure
+
+procedure receiveStates(simulationInfo) do
+  total_simulations = simulationInfo.size()
+  MPI_Comm_size(MPI_COMM_WORLD, &process_count)
+  simulations_per_process = (total_simulations + process_count - 1) / process_count
+  error = EXIT_SUCCESS
+
+  for source = 1 to process_count - 1 do
+    start_index = source * simulations_per_process
+    end_index = min(start_index + simulations_per_process, total_simulations)
+    for i = start_index to end_index - 1 do
+      MPI_Recv
+      if MPI_Recv != MPI_SUCCESS then
+        print "Error: Unable to receive state count from process " + source
+        error = EXIT_FAILURE
+      end
+    end
+  end
+
+  return error
+end procedure

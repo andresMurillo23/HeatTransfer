@@ -1,0 +1,143 @@
+structure SimulationInfo
+  string path
+  string directory
+  string binary
+  double thermalDiffusivity
+  size_t rows
+  size_t columns
+  double dimensions
+  double time
+  double epsilon
+  size_t state
+  matrix of double previousPlate
+  matrix of double currentPlate
+;
+
+function format_time(seconds) -> string do
+  initialize gmt with the GMT time of seconds
+  return formatted string as "YYYY/MM/DD hh:mm:ss" using gmt
+end
+
+function write_report_file(simulationInfo) -> int do
+  open output file "output.txt"
+  if fail to open do
+    print "Error opening output file"
+    return EXIT_FAILURE
+  end
+  for each info in simulationInfo do
+    calculate totalTime
+    write info to output file
+  end
+  close output file
+  print "Output generated in folder"
+  return EXIT_SUCCESS
+end
+
+function read_work_file(filePath, simulationInfo) -> int do
+  open input file filePath
+  if fail to open do
+    print "Error opening input file"
+    return EXIT_FAILURE
+  end
+  get lastSlashPos from filePath
+  while read line from input file do
+    initialize info of SimulationInfo
+    set info.directory using filePath and lastSlashPos
+    if parse_line(info, line) is true do
+      add info to simulationInfo
+    end
+  end
+  return EXIT_SUCCESS
+end
+
+function parse_line(simulationInfo, line) -> bool do
+  initialize ss with line
+  initialize fields as empty list
+  while read field from ss do
+    add field to fields
+  end
+  if size of fields is not 5 do
+    print "Error: Line does not have 5 fields."
+    return false
+  end
+  set fields of simulationInfo using fields
+  return true
+end
+
+function calculate_temperature(row, col, simulationInfo) do
+  calculate sum_neighbors
+  calculate lost_energy
+  calculate factor
+  set simulationInfo.currentPlate[row][col] using sum_neighbors, lost_energy and factor
+end
+
+function read_plate(simulationInfo) -> int do
+  open binary file simulationInfo.path
+  if fail to open do
+    print "Error: Could not read plate"
+    return EXIT_FAILURE
+  end
+  read rows and columns from file
+  resize currentPlate and previousPlate in simulationInfo
+  for each row i in rows do
+    read row of currentPlate from file
+    copy currentPlate[i] to previousPlate[i]
+  end
+  close file
+  return EXIT_SUCCESS
+end
+
+function write_plate(simulationInfo) -> int do
+  generate path using simulationInfo.path and simulationInfo.state
+  open binary file path
+  if fail to open do
+    print "Error: Could not create file for plate"
+    return EXIT_FAILURE
+  end
+  write rows and columns to file
+  for each row in currentPlate do
+    write row to file
+  end
+  close file
+  return EXIT_SUCCESS
+end
+
+function prepare_simulation(simulationInfo) -> int do
+  if read_plate(simulationInfo) is not EXIT_SUCCESS do
+    print "Error reading binary file"
+    return EXIT_FAILURE
+  end
+  set state using start_simulation(simulationInfo)
+  if write_plate(simulationInfo) is not EXIT_SUCCESS do
+    print "Error writing binary file"
+    return EXIT_FAILURE
+  end
+  return EXIT_SUCCESS
+end
+
+function start_simulation(simulationInfo) -> int64_t do
+  while true do
+    increment simulationInfo.state
+    for each row from 1 to rows - 1 do
+      for each col from 1 to columns - 1 do
+        calculate_temperature(row, col, simulationInfo)
+      end
+    end
+    if is_temperature_equilibrated(simulationInfo) is true do
+      return simulationInfo.state
+    end
+    swap previousPlate and currentPlate in simulationInfo
+  end
+  return simulationInfo.state
+end
+
+function is_temperature_equilibrated(simulationInfo) -> bool do
+  for each row from 1 to rows - 1 do
+    for each col from 1 to columns - 1 do
+      if temperature difference is greater than epsilon do
+        return false
+      end
+    end
+  end
+  return true
+end

@@ -1,52 +1,95 @@
-# Avance 2.1: Simulación serial
+# Avance 2.1: Simulación OMP
 
-....
-bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
+La parte 2.1 del proyecto de transferencia de calor se enfoca en la implementación de una simulación paralela del modelo de transferencia de calor utilizando la interfaz de paso de mensajes (MPI). Esta sección requiere que los estudiantes distribuyan la carga de trabajo entre múltiples procesos para mejorar la eficiencia de la simulación. El objetivo es dividir el dominio de la simulación en subdominios más pequeños, asignar cada subdominio a un proceso diferente y coordinar la comunicación entre estos procesos para intercambiar información de las fronteras.
 
-agregar ref a geeks for geeks
+La implementación debe considerar la correcta partición del dominio, la comunicación eficiente entre procesos mediante el uso de MPI, y la correcta integración de los resultados para obtener una simulación coherente y precisa. Esto implica manejar aspectos como la sincronización de datos y el balance de carga para optimizar el rendimiento del programa paralelo.
 
-## Compilar
+## Manual de uso
 
-```sh
-bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
-```
+### Construcción y Ejecución
 
-## Salida
+Este programa está escrito en C, asegurando compatibilidad y rendimiento. Para compilarlo, necesitarás un compilador de C como GCC. Es posible compilar usando el makefile que esta dentro del directorio, pero tambien puede ser descargado en:
 
-```sh
-Opening file: tests/job001/job001.txt
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate002.bin
-Preparing simulation for: plate002.bin
-Output generated in folder: tests/job001/
-All simulations completed successfully.
-```
+[MakeFile Profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/misc/Makefile)
 
-## Memcheck funciona
+Para realizar la compilacion de ```mpi``` se debe verificar que el makfile tenga eso
 
 ```sh
-andres@andres-virtual-machine:~/Desktop/gis/heat_engineers/heat_transfer_simulation_2.1$ valgrind --tool=memcheck --leak-check=full --track-origins=yes bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
-==15109== Memcheck, a memory error detector
-==15109== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-==15109== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
-==15109== Command: bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
-==15109== 
-Opening file: tests/job001/job001.txt
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate001.bin
-Preparing simulation for: plate001.bin
-Output generated in folder: tests/job001/
-All simulations completed successfully.
-==15109== 
-==15109== HEAP SUMMARY:
-==15109==     in use at exit: 0 bytes in 0 blocks
-==15109==   total heap usage: 106 allocs, 106 frees, 153,264 bytes allocated
-==15109== 
-==15109== All heap blocks were freed -- no leaks are possible
-==15109== 
-==15109== For lists of detected and suppressed errors, rerun with: -s
-==15109== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+CC=mpicc#= compiler
+XC=mpic++#= C++ compiler
 ```
+
+Para Open MP se debe tener este flag activado en el Makefile:
+
+```sh
+FLAGS=$(strip -Wall -Wextra -fopenmp $(DEFS))
+```
+
+#### Pasos para compilar correctamente el programa con este makefile
+
+Abra la ruta del archivo desde la terminal, escriba los siguientes comandos:
+
+```sh
+make
+```
+
+En caso de querer correr el programa con una entrada especifica debe ser de esta forma:
+
+```sh
+mpiexec -np 3 bin/heat_transfer_simulation_2.2 tests/job002/job002.txt
+```
+
+Para correr con mas procesos se debe sustituir el 3 por la cantidad que se quiera.
+
+Si se desea probar otros inputs, simplemente se debe cambiar el nombre del txt.
+
+Para realizar las mediciones de tiempo se uso `chrono`.
+
+```c
+auto program_end_time = std::chrono::high_resolution_clock::now();
+std::chrono::duration<double> program_duration = program_end_time - program_start_time;
+```
+
+```c
+clock_gettime(CLOCK_MONOTONIC, &end);
+double seconds = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
+printf("Tiempo transcurrido: %.4f segundos\n", seconds);
+```
+
+### Ejemplos de uso
+
+Entrada esperada:
+
+```sh
+plate001.bin  1200  127  1000  2
+plate001.bin  1200  127  1000  1.5
+plate001.bin  1200  127  1000  1
+plate001.bin  1200  127  1000  0.1
+plate002.bin    60 0.08   450  0.075
+plate002.bin    60 0.08   450  0.0000075
+```
+
+Salida esperada:
+
+```sh
+plate001.bin    1200    127 1000    2   2   0000/00/00 00:40:00
+plate001.bin    1200    127 1000    1.5 3   0000/00/00 01:00:00
+plate001.bin    1200    127 1000    1   4   0000/00/00 01:20:00
+plate001.bin    1200    127 1000    0.1 11  0000/00/00 03:40:00
+plate002.bin    60  0.08 450 0.075   1   0000/00/00 00:01:00
+plate002.bin    60  0.08 450 7.5e-06 2904458 0005/06/09 23:38:00
+```
+
+### Realizacion de pruebas
+
+Para realizar las pruebas se uso el caso `job010` ya que es uno de los que es bastante exigente. Ademas el programa serial fue compilado con `make asan` y tambien se probo `memcheck` y ninguno notifico niguna fuga de memoria.
+
+### Referencias
+
+‌[GeeksforGeeks. (2017, October 27). Basics of File Handling in C. GeeksforGeeks; GeeksforGeeks.](https://www.geeksforgeeks.org/basics-file-handling-c/)
+
+## Comparaciones de rendimiento
+
+## Readme especifico
+
+Para comprender de una mejor forma el problema se puede ver el [README de diseño](design/readme.md)

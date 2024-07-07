@@ -1,0 +1,76 @@
+procedure print_usage(program_name) do
+    print "Usage: " program_name " <path_to_job_file> [<num_threads>]"
+  end
+  
+procedure main(argc, argv) -> int do
+    if argc != 2 and argc != 3 do
+      print_usage(argv[0])
+      return EXIT_FAILURE
+    end
+  
+    vector of SimulationInfo_t simulationInfo
+    string workFilePath = argv[1]
+    size_t numThreads
+  
+    if argc == 3 do
+      numThreads = strtoll(argv[2], nullptr, 10)
+    else
+      numThreads = omp_get_max_threads()
+    end
+  
+    print "Opening file: " workFilePath
+  
+    if read_work_file(workFilePath, simulationInfo) == EXIT_FAILURE do
+      print "Failed to read work file: " workFilePath
+      return EXIT_FAILURE
+    end
+  
+    start_time = current time
+  
+    bool all_simulations_success = true
+    vector of string output_messages of size simulationInfo.size
+    vector of string error_messages of size simulationInfo.size
+  
+    #pragma omp parallel for schedule(dynamic) num_threads(numThreads) shared(simulationInfo, all_simulations_success, output_messages, error_messages)
+    for i from 0 to simulationInfo.size - 1 do
+      stringstream ss
+      ss << "Preparing simulation for: " << simulationInfo[i].binary
+      output_messages[i] = ss.str()
+  
+      if prepare_simulation(simulationInfo[i]) != EXIT_SUCCESS do
+        stringstream ss_err
+        ss_err << "Failed to prepare simulation for: " << simulationInfo[i].binary
+        error_messages[i] = ss_err.str()
+        all_simulations_success = false
+      end
+    end
+  
+    # Print collected messages outside the parallel region
+    for each message in output_messages do
+      print message
+    end
+    for each error_message in error_messages do
+      if error_message is not empty do
+        print error_message
+      end
+    end
+  
+    if write_report_file(simulationInfo) == EXIT_FAILURE do
+      print "Failed to write simulation report"
+      return EXIT_FAILURE
+    end
+  
+    end_time = current time
+    duration = end_time - start_time
+    print "Total execution time: " duration.count() " seconds."
+  
+    if all_simulations_success do
+      print "All simulations completed successfully."
+    else
+      print "Some simulations failed. Check the logs for more details."
+      return EXIT_FAILURE
+    end
+  
+    return EXIT_SUCCESS
+  end
+  

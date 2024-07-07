@@ -1,3 +1,5 @@
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Isabella Rodriguez>
 #ifndef HEATSIMULATION_HPP
 #define HEATSIMULATION_HPP
 

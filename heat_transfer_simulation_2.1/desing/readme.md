@@ -1,33 +1,17 @@
 # Compresión de Heat Transfer Simulation
 
-<center>
+También es posible ver el pseudocódigo accediendo a estas direcciones:
 
-Pseudocodigo de Heat Transfer Simulation
+[Pseudocodigo de Heat Transfer](Pseudocode/heat_transfer_sim.pseudo)
 
-</center>
+[Pseudocodigo de Main serial](Pseudocode/mainSerial.pseudo)
 
-[Pseudocodigo de Heat Transfer](/heat_transfer_simulation_2.1/desing/heat_transfer_sim.pseudo)
+[Pseudocodigo de Main OMP](Pseudocode/mainOmp.pseudo)
 
-<center>
-
-Pseudocodigo del main serial
-
-</center>
-
-[Pseudocodigo de Main serial](/heat_transfer_simulation_2.1/desing/mainSerial.pseudo)
-
-<center>
-
-Pseudocodigo del main con Open Mp
-
-</center>
-
-[Pseudocodigo de Main OMP](/heat_transfer_simulation_2.1/desing/mainOmp.pseudo)
-
-<center>
+[Pseudocodigo programa comparador](Pseudocode/comparator.pseudo)
 
 Diagrama de flujo
 
 ![Diagrama]()
 
-[Principal Readme](/heat_transfer_simulation_2.1/readme.md)
+Para una vista más general del problema, ver el [README principal](../README.md).

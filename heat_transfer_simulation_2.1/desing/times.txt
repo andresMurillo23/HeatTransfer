@@ -32,11 +32,18 @@ Output generated in folder: tests/job010/
 Total execution time: 597.727 seconds.
 All simulations completed successfully.
 
+
+MPI
+
+Output generated in folder: tests/job010/
+Total execution time: 2036.13 seconds.
+Process 0 preparing simulation for: plate011.bin
+All simulations completed successfully.
+
+
 HIBRIDA
 
 Output generated in folder: tests/job010/
 Total execution time: 609.545 seconds.
 Process 0 preparing simulation for: plate011.bin
-Process 0 preparing simulation for: plate018.bin
-Process 0 preparing simulation for: plate012.bin
 All simulations completed successfully.

@@ -1,3 +1,5 @@
+// Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo, 
+// Isabella Rodriguez>
 #include <mpi.h>
 #include <omp.h>
 #include <cstdlib>

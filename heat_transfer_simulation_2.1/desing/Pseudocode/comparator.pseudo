@@ -1,0 +1,50 @@
+procedure print_usage(program_name) do
+  print "Usage: " program_name " <file1> <file2> <epsilon>"
+end
+
+procedure read_plate(path, rows, columns, plate) -> bool do
+  open binary file at path
+  if fail to open do
+    return false
+  end
+  read rows and columns from file
+  resize plate to rows x columns
+  for each row in rows do
+    read row data into plate[row]
+  end
+  close file
+  return true
+end
+
+procedure compare_files(file1Path, file2Path, epsilon) -> int do
+  size_t rows1, columns1, rows2, columns2
+  matrix of double plate1, plate2
+
+  if not read_plate(file1Path, rows1, columns1, plate1) do
+    print "Failed to read file: " file1Path
+    return EXIT_FAILURE
+  end
+
+  if not read_plate(file2Path, rows2, columns2, plate2) do
+    print "Failed to read file: " file2Path
+    return EXIT_FAILURE
+  end
+
+  if rows1 != rows2 or columns1 != columns2 do
+    print "File dimensions do not match"
+    return EXIT_FAILURE
+  end
+
+  for each row from 0 to rows1 - 1 do
+    for each column from 0 to columns1 - 1 do
+      if absolute difference between plate1[row][column] and plate2[row][column] > epsilon do
+        print "Files differ at row " row ", column " column
+        return EXIT_FAILURE
+      end
+    end
+  end
+
+  print "Files are similar within the given epsilon"
+  return EXIT_SUCCESS
+end
+
