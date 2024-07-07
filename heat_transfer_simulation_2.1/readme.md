@@ -1,17 +1,23 @@
 # Avance 2.1: Simulación serial
 
-....
-bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
+En el contexto del problema de Transferencia de Calor, se ha desarrollado una implementación inicial que aborda la versión secuencial del problema, conforme se describe en el archivo principal de documentación del proyecto.
 
-agregar ref a geeks for geeks
+La sección 1.3.3 de la implementación aborda la mejora del rendimiento mediante la introducción de simulaciones concurrentes utilizando OpenMP (Open Multi-Processing). OpenMP facilita la programación paralela en sistemas de memoria compartida, permitiendo que múltiples hilos de ejecución trabajen simultáneamente en tareas específicas de la simulación.
 
-## Compilar
+La combinación de la versión secuencial y la implementación concurrente con OpenMP permite abordar eficazmente el problema de Transferencia de Calor, maximizando el uso de recursos computacionales disponibles y optimizando el tiempo de ejecución global del sistema.
+
+Para mas informacion sobre la descripcion del problema:
+[readme principal](/README.md)
+
+## Manual de usuario
+
+### Compilar
 
 ```sh
 bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
 ```
 
-## Salida
+### Salida
 
 ```sh
 Opening file: tests/job001/job001.txt
@@ -25,7 +31,9 @@ Output generated in folder: tests/job001/
 All simulations completed successfully.
 ```
 
-## Memcheck funciona
+## Prubas
+
+### Memcheck
 
 ```sh
 andres@andres-virtual-machine:~/Desktop/gis/heat_engineers/heat_transfer_simulation_2.1$ valgrind --tool=memcheck --leak-check=full --track-origins=yes bin/heat_transfer_simulation_2.1 tests/job001/job001.txt
@@ -50,3 +58,11 @@ All simulations completed successfully.
 ==15109== For lists of detected and suppressed errors, rerun with: -s
 ==15109== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 ```
+
+## Análisis de rendimiento
+
+Para la medicion de tiempos para analizar el rendimiento de la version serial e incluyendo Open MP.
+
+## Referencias
+
+agregar ref a geeks for geeks

@@ -35,7 +35,8 @@ int main(int argc, char *argv[]) {
     }
   }
 
-  std::cout << "Initializing MPI..." << std::endl;
+  auto program_start_time = std::chrono::high_resolution_clock::now();
+
   if (MPI_Init(&argc, &argv) != MPI_SUCCESS) {
     std::cerr << "Error: Unable to initialize MPI." << std::endl;
     return EXIT_FAILURE;
@@ -45,12 +46,9 @@ int main(int argc, char *argv[]) {
   MPI_Comm_size(MPI_COMM_WORLD, &process_count);
   MPI_Comm_rank(MPI_COMM_WORLD, &process_number);
 
-  std::cout << "Process " << process_number << " of " << process_count << " is running." << std::endl;
-
   std::vector<SimulationInfo_t> simulationInfo;
   if (process_number == 0) {
     std::string workFilePath = argv[1];
-    std::cout << "Reading work file: " << workFilePath << std::endl;
     if (read_work_file(workFilePath, simulationInfo) == EXIT_FAILURE) {
       std::cerr << "Error: Failed to read work file: " << workFilePath << std::endl;
       MPI_Finalize();
@@ -80,10 +78,6 @@ int main(int argc, char *argv[]) {
   int start_index = process_number * simulations_per_process;
   int end_index = std::min(start_index + simulations_per_process, total_simulations);
 
-  auto start_time = std::chrono::high_resolution_clock::now();
-
-  std::cout << "Process " << process_number << " will handle simulations from index " << start_index << " to " << end_index << "." << std::endl;
-
   bool all_simulations_success = true;
   std::vector<std::string> output_messages(total_simulations);
   std::vector<std::string> error_messages(total_simulations);
@@ -92,12 +86,14 @@ int main(int argc, char *argv[]) {
     default(none) shared(simulationInfo, start_index, end_index, output_messages, error_messages, all_simulations_success) firstprivate(process_number)
   for (int i = start_index; i < end_index; ++i) {
     std::stringstream ss;
-    ss << "Process " << process_number << " preparing simulation for: " << simulationInfo[i].binary << std::endl;
+    ss << "Process " << process_number << " preparing simulation for: " << simulationInfo[i].binary;
+    #pragma omp critical
     output_messages[i] = ss.str();
 
     if (prepare_simulation(simulationInfo[i]) != EXIT_SUCCESS) {
       std::stringstream ss_err;
-      ss_err << "Process " << process_number << " failed to prepare simulation for: " << simulationInfo[i].binary << std::endl;
+      ss_err << "Process " << process_number << " failed to prepare simulation for: " << simulationInfo[i].binary;
+      #pragma omp critical
       error_messages[i] = ss_err.str();
       all_simulations_success = false;
     }
@@ -122,30 +118,38 @@ int main(int argc, char *argv[]) {
   }
 
   MPI_Barrier(MPI_COMM_WORLD);
+
+  auto program_end_time = std::chrono::high_resolution_clock::now();
+  std::chrono::duration<double> program_duration = program_end_time - program_start_time;
+  double local_duration = program_duration.count();
+  double total_duration;
+
+  MPI_Reduce(&local_duration, &total_duration, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+
+  if (process_number == 0) {
+    std::cout << "Total execution time: " << total_duration << " seconds." << std::endl;
+
+    // Print collected messages outside the parallel region
+    for (const auto& message : output_messages) {
+      if (!message.empty()) {
+        std::cout << message << std::endl;
+      }
+    }
+    for (const auto& error_message : error_messages) {
+      if (!error_message.empty()) {
+        std::cerr << error_message << std::endl;
+      }
+    }
+
+    if (all_simulations_success) {
+      std::cout << "All simulations completed successfully." << std::endl;
+    } else {
+      std::cerr << "Some simulations failed. Check the logs for more details." << std::endl;
+      return EXIT_FAILURE;
+    }
+  }
+
   MPI_Finalize();
-
-  auto end_time = std::chrono::high_resolution_clock::now();
-  std::chrono::duration<double> duration = end_time - start_time;
-  std::cout << "Total execution time: " << duration.count() << " seconds." << std::endl;
-
-  for (const auto& message : output_messages) {
-    if (!message.empty()) {
-      std::cout << message;
-    }
-  }
-  for (const auto& error_message : error_messages) {
-    if (!error_message.empty()) {
-      std::cerr << error_message;
-    }
-  }
-
-  if (all_simulations_success) {
-    std::cout << "All simulations completed successfully." << std::endl;
-  } else {
-    std::cerr << "Some simulations failed. Check the logs for more details." << std::endl;
-    return EXIT_FAILURE;
-  }
-
   return EXIT_SUCCESS;
 }
 

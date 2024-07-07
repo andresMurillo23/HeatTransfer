@@ -217,7 +217,7 @@ std::vector<char> serialize_simulation_info(const std::vector<SimulationInfo_t>&
     buffer.insert(buffer.end(), reinterpret_cast<const char*>(&binary_length), reinterpret_cast<const char*>(&binary_length) + sizeof(binary_length));
     buffer.insert(buffer.end(), info.binary.begin(), info.binary.end());
 
-    buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.thermalDiffusivity), reinterpret_cast<const char*>(&info.thermalDiffusivity) + sizeof(info.thermalDiffusivity));
+    buffer.insert(buffer.end(),reinterpret_cast<const char*>(&info.thermalDiffusivity), reinterpret_cast<const char*>(&info.thermalDiffusivity) + sizeof(info.thermalDiffusivity));
     buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.rows), reinterpret_cast<const char*>(&info.rows) + sizeof(info.rows));
     buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.columns), reinterpret_cast<const char*>(&info.columns) + sizeof(info.columns));
     buffer.insert(buffer.end(), reinterpret_cast<const char*>(&info.dimensions), reinterpret_cast<const char*>(&info.dimensions) + sizeof(info.dimensions));
@@ -228,7 +228,8 @@ std::vector<char> serialize_simulation_info(const std::vector<SimulationInfo_t>&
   return buffer;
 }
 
-std::vector<SimulationInfo_t> deserialize_simulation_info(const std::vector<char>& buffer) {
+std::vector<SimulationInfo_t> deserialize_simulation_info(const
+  std::vector<char>& buffer) {
   std::vector<SimulationInfo_t> simulationInfo;
   size_t offset = 0;
   while (offset < buffer.size()) {
@@ -252,7 +253,8 @@ std::vector<SimulationInfo_t> deserialize_simulation_info(const std::vector<char
     info.binary = std::string(&buffer[offset], binary_length);
     offset += binary_length;
 
-    std::memcpy(&info.thermalDiffusivity, &buffer[offset], sizeof(info.thermalDiffusivity));
+    std::memcpy(&info.thermalDiffusivity, &buffer[offset],
+      sizeof(info.thermalDiffusivity));
     offset += sizeof(info.thermalDiffusivity);
     std::memcpy(&info.rows, &buffer[offset], sizeof(info.rows));
     offset += sizeof(info.rows);

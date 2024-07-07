@@ -1,1 +1,250 @@
-// TODO(you) hacer pseudocodoigo 
+procedure format_time(seconds)
+    // Formatear el tiempo en formato YYYY/MM/DD hh:mm:ss
+    gmt := gmtime(seconds)
+    text := formato "%04d/%02d/%02d\t%02d:%02d:%02d",
+            gmt.year - 70, gmt.month, gmt.mday - 1,
+            gmt.hour, gmt.min, gmt.sec
+    return text
+end procedure
+
+procedure write_report_file(simulationInfo)
+    // Construir la ruta completa para el archivo de salida
+    fullPath := simulationInfo[0].directory + "/output.txt"
+    
+    // Abrir el archivo en modo truncado
+    reportFile := open_file(fullPath, "truncate")
+
+    // Verificar si se pudo abrir el archivo
+    if reportFile == NULL then
+        // Imprimir mensaje de error si no se pudo abrir
+        print "Error opening output file: " + fullPath
+        return EXIT_FAILURE
+    end if
+
+    // Escribir los datos de cada simulación en el archivo
+    for each info in simulationInfo do
+        // Calcular el tiempo total
+        totalTime := info.state * info.time
+        
+        // Escribir los datos de la simulación en formato tabulado
+        write reportFile, info.binary + "\t"
+        write reportFile, info.time + "\t"
+        write reportFile, info.thermalDiffusivity + "\t"
+        write reportFile, info.dimensions + "\t"
+        write reportFile, info.epsilon + "\t"
+        write reportFile, info.state + "\t"
+        write reportFile, format_time(totalTime) + "\n"
+    end for
+
+    // Cerrar el archivo después de escribir
+    close_file(reportFile)
+    
+    // Imprimir mensaje de confirmación de generación del reporte
+    print "Output generated in folder: " + simulationInfo[0].directory
+    
+    // Retornar éxito
+    return EXIT_SUCCESS
+end procedure
+
+procedure read_work_file(filePath, simulationInfo)
+    // Abrir el archivo de entrada para lectura
+    inputFile := open_file(filePath, "read")
+
+    // Verificar si se pudo abrir el archivo
+    if inputFile == NULL then
+        // Imprimir mensaje de error si no se pudo abrir
+        print "Error opening input file: " + filePath
+        return EXIT_FAILURE
+    end if
+
+    // Encontrar la posición del último '/' en la ruta del archivo
+    lastSlashPos := find_last_occurrence(filePath, "/")
+    
+    // Leer cada línea del archivo de entrada
+    while line := read_line(inputFile) do
+        // Crear una nueva estructura de información de simulación
+        info := new SimulationInfo_t
+        
+        // Establecer el directorio para la información de simulación
+        info.directory := substring(filePath, 0, lastSlashPos + 1)
+        
+        // Parsear la línea y agregar la información si es válida
+        if parse_line(info, line) then
+            add simulationInfo, info
+        end if
+    end while
+
+    // Cerrar el archivo después de la lectura
+    close_file(inputFile)
+    
+    // Retornar éxito
+    return EXIT_SUCCESS
+end procedure
+
+procedure parse_line(simulationInfo, line)
+    // Dividir la línea en campos separados por espacios
+    fields := split(line, " ")
+
+    // Verificar si la línea tiene 5 campos
+    if length(fields) != 5 then
+        // Imprimir mensaje de error si no tiene 5 campos
+        print "Error: Line does not have 5 fields."
+        return false
+    end if
+
+    // Construir la ruta completa para el archivo binario
+    simulationInfo.path := simulationInfo.directory + fields[0]
+    
+    // Establecer el nombre binario
+    simulationInfo.binary := fields[0]
+    
+    // Convertir campos numéricos a tipos correspondientes
+    simulationInfo.time := to_double(fields[1])
+    simulationInfo.thermalDiffusivity := to_double(fields[2])
+    simulationInfo.dimensions := to_double(fields[3])
+    simulationInfo.epsilon := to_double(fields[4])
+
+    // Retornar éxito
+    return true
+end procedure
+
+procedure calculate_temperature(row, col, simulationInfo)
+    // Calcular la suma de los vecinos y la energía perdida
+    declare sum_neighbors:= se realizan los calculos
+    // Calcular el factor de difusividad térmica
+    factor := simulationInfo.time * simulationInfo.thermalDiffusivity /
+              (simulationInfo.dimensions * simulationInfo.dimensions)
+    
+    // Calcular la temperatura en la posición actual
+    simulationInfo.currentPlate[row][col] :=
+        simulationInfo.previousPlate[row][col] +
+        factor * (sum_neighbors - lost_energy)
+end procedure
+
+procedure read_plate(simulationInfo)
+    // Abrir el archivo binario para lectura
+    file := open_file(simulationInfo.path, "binary")
+
+    // Verificar si se pudo abrir el archivo
+    if file == NULL then
+        // Imprimir mensaje de error si no se pudo abrir
+        print "Error: Could not read plate " + simulationInfo.path
+        return EXIT_FAILURE
+    end if
+
+    // Leer el número de filas y columnas desde el archivo
+    read file, simulationInfo.rows
+    read file, simulationInfo.columns
+
+    // Crear matrices para las placas actuales y anteriores
+    simulationInfo.currentPlate := new array[simulationInfo.rows][simulationInfo.columns]
+    simulationInfo.previousPlate := new array[simulationInfo.rows][simulationInfo.columns]
+
+    // Leer datos de temperatura para cada fila desde el archivo
+    for i := 0 to simulationInfo.rows - 1 do
+        read file, simulationInfo.currentPlate[i]
+        
+        // Copiar los datos actuales a los datos previos
+        simulationInfo.previousPlate[i] := simulationInfo.currentPlate[i]
+    end for
+
+    // Cerrar el archivo después de la lectura
+    close_file(file)
+    
+    // Retornar éxito
+    return EXIT_SUCCESS
+end procedure
+
+procedure write_plate(simulationInfo)
+    // Construir el nombre del archivo de salida para la placa
+    path := substring(simulationInfo.path, 0, length(simulationInfo.path) - 4) + "-" +
+            to_string(simulationInfo.state) + ".bin"
+    
+    // Abrir el archivo binario para escritura
+    file := open_file(path, "binary")
+
+    // Verificar si se pudo abrir el archivo
+    if file == NULL then
+        // Imprimir mensaje de error si no se pudo crear el archivo
+        print "Error: Could not create file for plate " + path
+        return EXIT_FAILURE
+    end if
+
+    // Escribir el número de filas y columnas en el archivo
+    write file, simulationInfo.rows
+    write file, simulationInfo.columns
+
+    // Escribir datos de temperatura para cada fila en el archivo
+    for each row in simulationInfo.currentPlate do
+        write file, row
+    end for
+
+    // Cerrar el archivo después de la escritura
+    close_file(file)
+    
+    // Retornar éxito
+    return EXIT_SUCCESS
+end procedure
+
+procedure prepare_simulation(simulationInfo)
+    // Leer la placa binaria para la simulación
+    if read_plate(simulationInfo) != EXIT_SUCCESS then
+        // Imprimir mensaje de error si la lectura falla
+        print "Error reading binary file: " + simulationInfo.path
+        return EXIT_FAILURE
+    end if
+
+    // Iniciar la simulación y obtener el estado actual
+    simulationInfo.state := start_simulation(simulationInfo)
+
+    // Escribir la placa binaria actualizada
+    if write_plate(simulationInfo) != EXIT_SUCCESS then
+        // Imprimir mensaje de error si la escritura falla
+        print "Error writing binary file: " + simulationInfo.path
+        return EXIT_FAILURE
+    end if
+
+    // Retornar éxito
+    return EXIT_SUCCESS
+end procedure
+
+procedure start_simulation(simulationInfo)
+    // Iniciar el ciclo de simulación hasta la equilibración de temperatura
+    while true do
+        // Incrementar el estado de la simulación
+        simulationInfo.state := simulationInfo.state + 1
+        
+        // Calcular la temperatura para cada celda en la placa
+        for row := 1 to simulationInfo.rows - 2 do
+            for col := 1 to simulationInfo.columns - 2 do
+                calculate_temperature(row, col, simulationInfo)
+            end for
+        end for
+        
+        // Verificar si la temperatura se ha equilibrado
+        if is_temperature_equilibrated(simulationInfo) then
+            // Retornar el estado actual si la equilibración se alcanza
+            return simulationInfo.state
+        end if
+        
+        // Intercambiar placas actuales y anteriores para la siguiente iteración
+        swap(simulationInfo.previousPlate, simulationInfo.currentPlate)
+    end while
+end procedure
+
+procedure is_temperature_equilibrated(simulationInfo)
+    // Verificar si la temperatura de todas las celdas ha convergido
+    for row := 1 to simulationInfo.rows - 2 do
+        for col := 1 to simulationInfo.columns - 2 do
+            // Comparar la diferencia de temperatura con el epsilon dado
+            if abs(simulationInfo.currentPlate[row][col] -
+                   simulationInfo.previousPlate[row][col]) > simulationInfo.epsilon then
+                // Retornar falso si la diferencia excede el epsilon
+                return false
+            end if
+        end for
+    end for
+    
+    // Retornar verdadero si todas las celdas están dentro del epsilon
+    return true
+end procedure
