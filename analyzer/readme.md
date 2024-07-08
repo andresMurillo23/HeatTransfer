@@ -60,4 +60,4 @@ Donde `(1,1)` indica la celda diferente y `4.51092 vs 6.25097` los valores de te
 
 ## Especificaciones del problema
 
-Para comprender de una mejor la implementación del problema se puede ver el [pseudocodigo de diseño](/analyzer/design/comparator.pseudo)
+Para comprender de una mejor la implementación del problema se puede ver el [pseudocodigo de diseño](/analyzer/design/analyzer.pseudo)

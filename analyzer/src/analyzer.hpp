@@ -7,41 +7,41 @@
 #include <vector>
 
 /**
- * @brief Prints the usage message for the program.
+ * @brief Imprime el mensaje de uso del programa.
  * 
- * This function prints the correct usage of the program, including the expected
- * command-line arguments.
+ * Esta función imprime el uso correcto del programa, incluyendo los argumentos
+ * esperados en la línea de comandos.
  * 
- * @param program_name The name of the program executable.
+ * @param program_name El nombre del ejecutable del programa.
  */
 void print_usage(const char* program_name);
 
 /**
- * @brief Reads a plate from a binary file.
+ * @brief Lee una placa desde un archivo binario.
  * 
- * This function reads the dimensions of the plate (rows and columns) from the
- * specified binary file and then reads the plate data into the provided 2D vector.
+ * Esta función lee las dimensiones de la placa (filas y columnas) desde el
+ * archivo binario especificado y luego lee los datos de la placa en el vector 2D proporcionado.
  * 
- * @param path The path to the binary file containing the plate data.
- * @param rows Reference to a size_t variable to store the number of rows in the plate.
- * @param columns Reference to a size_t variable to store the number of columns in the plate.
- * @param plate Reference to a 2D vector to store the plate data.
- * @return true if the file was read successfully, false otherwise.
+ * @param path La ruta al archivo binario que contiene los datos de la placa.
+ * @param rows Referencia a una variable de tipo size_t para almacenar el número de filas en la placa.
+ * @param columns Referencia a una variable de tipo size_t para almacenar el número de columnas en la placa.
+ * @param plate Referencia a un vector 2D para almacenar los datos de la placa.
+ * @return true si el archivo se leyó correctamente, false en caso contrario.
  */
 bool read_plate(const std::string& path, size_t& rows, size_t& columns,
     std::vector<std::vector<double>>& plate);
 
 /**
- * @brief Compares two plate files to check if they are identical within a given epsilon.
+ * @brief Compara dos archivos de placas para verificar si son idénticos dentro de un epsilon dado.
  * 
- * This function reads two binary files containing plate data, compares their dimensions,
- * and then compares the values in each cell. If the values differ by more than the given
- * epsilon, the function reports the difference.
+ * Esta función lee dos archivos binarios que contienen datos de placas, compara sus dimensiones,
+ * y luego compara los valores en cada celda. Si los valores difieren en más del epsilon dado,
+ * la función informa la diferencia.
  * 
- * @param file1Path The path to the first binary file.
- * @param file2Path The path to the second binary file.
- * @param epsilon The tolerance value for comparing the plate data.
- * @return int EXIT_SUCCESS if the files are identical within the given epsilon, EXIT_FAILURE otherwise.
+ * @param file1Path La ruta al primer archivo binario.
+ * @param file2Path La ruta al segundo archivo binario.
+ * @param epsilon El valor de tolerancia para comparar los datos de la placa.
+ * @return int EXIT_SUCCESS si los archivos son idénticos dentro del epsilon dado, EXIT_FAILURE en caso contrario.
  */
 int compare_files(const std::string& file1Path, const std::string& file2Path,
     double epsilon);

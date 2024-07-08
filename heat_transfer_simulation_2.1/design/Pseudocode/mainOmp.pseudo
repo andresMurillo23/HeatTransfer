@@ -45,7 +45,7 @@ procedure main(argc, argv) do
       end
     end
   
-    # Print collected messages outside the parallel region
+    // Print collected messages outside the parallel region
     for each message in output_messages do
       print message
     end

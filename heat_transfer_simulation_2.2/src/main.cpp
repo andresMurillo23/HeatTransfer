@@ -1,5 +1,6 @@
 // Copyright [2024] <Copyright Andres Murillo, Tatiana Paramo,
 // Isabella Rodriguez>
+
 #include <mpi.h>
 #include <omp.h>
 #include <cstdlib>
@@ -8,9 +9,11 @@
 #include <vector>
 #include <sstream>
 #include <chrono>
+
 #include "heatSimulation.hpp"
 
 void print_usage(const char* program_name) {
+  // print "Usage: " program_name "
   std::cerr << "Usage: " << program_name <<
     " <path_to_job_file> [<num_threads>]" << std::endl;
 }
@@ -22,7 +25,7 @@ int main(int argc, char *argv[]) {
     print_usage(argv[0]);
     return 1;
   }
-
+  // Determinar el número de hilos a utilizar
   size_t numThreads;
   if (argc >= 3) {
     numThreads = strtoll(argv[2], nullptr, 10);
@@ -39,18 +42,18 @@ int main(int argc, char *argv[]) {
       numThreads = 1;
     }
   }
-
+  // Marcar el tiempo de inicio del programa
   auto program_start_time = std::chrono::high_resolution_clock::now();
-
+  // Inicializar MPI
   if (MPI_Init(&argc, &argv) != MPI_SUCCESS) {
     std::cerr << "Error: Unable to initialize MPI." << std::endl;
     return EXIT_FAILURE;
   }
-
+  // Obtener el número de procesos y el rango del proceso actual
   int process_count, process_number;
   MPI_Comm_size(MPI_COMM_WORLD, &process_count);
   MPI_Comm_rank(MPI_COMM_WORLD, &process_number);
-
+  // Verificar que haya al menos dos procesos
   if (process_count < 2) {
     if (process_number == 0) {
       std::cerr << "Error: At least two processes are needed" << std::endl;
@@ -58,7 +61,7 @@ int main(int argc, char *argv[]) {
     MPI_Finalize();
     return EXIT_FAILURE;
   }
-
+  // Leer el archivo de trabajo y almacenar la información de las simulaciones
   std::vector<SimulationInfo_t> simulationInfo;
   if (process_number == 0) {
     std::string workFilePath = argv[1];
@@ -69,35 +72,35 @@ int main(int argc, char *argv[]) {
       return EXIT_FAILURE;
     }
   }
-
+  // Serializar la información de las simulaciones para transmitirla
   std::vector<char> buffer;
   if (process_number == 0) {
     buffer = serialize_simulation_info(simulationInfo);
   }
-
+  // Difundir el tamaño del buffer a todos los procesos
   int buffer_size = buffer.size();
   MPI_Bcast(&buffer_size, 1, MPI_INT, 0, MPI_COMM_WORLD);
   if (process_number != 0) {
     buffer.resize(buffer_size);
   }
-
+  // Difundir el contenido del buffer a todos los procesos
   MPI_Bcast(buffer.data(), buffer_size, MPI_BYTE, 0, MPI_COMM_WORLD);
-
+  // Deserializar la información de las simulaciones en los procesos receptores
   if (process_number != 0) {
     simulationInfo = deserialize_simulation_info(buffer);
   }
-
+  // Calcular la distribución de simulaciones por proceso
   int total_simulations = simulationInfo.size();
   int simulations_per_process = (total_simulations + process_count - 1) /
     process_count;
   int start_index = process_number * simulations_per_process;
   int end_index = std::min(start_index + simulations_per_process,
     total_simulations);
-
+  // Variables para registrar mensajes y errores
   bool all_simulations_success = true;
   std::vector<std::string> output_messages(total_simulations);
   std::vector<std::string> error_messages(total_simulations);
-
+  // Paralelizar la preparación de simulaciones usando OpenMP
   #pragma omp parallel for schedule(dynamic) num_threads(numThreads) \
     default(none) shared(simulationInfo, start_index, end_index, \
     output_messages, error_messages, all_simulations_success) \
@@ -118,7 +121,8 @@ int main(int argc, char *argv[]) {
       all_simulations_success = false;
     }
   }
-
+  // El proceso principal (0) recibe estados de otros procesos
+  // y escribe el informe
   if (process_number == 0) {
     if (receiveStates(simulationInfo) == EXIT_FAILURE) {
       all_simulations_success = false;
@@ -129,6 +133,7 @@ int main(int argc, char *argv[]) {
       return EXIT_FAILURE;
     }
   } else {
+    // Otros procesos envían sus estados al proceso principal
     for (int i = start_index; i < end_index; ++i) {
       if (MPI_Send(&simulationInfo[i].state, 1, MPI_UINT64_T, 0, 0,
         MPI_COMM_WORLD) != MPI_SUCCESS) {
@@ -137,9 +142,9 @@ int main(int argc, char *argv[]) {
       }
     }
   }
-
+  // Sincronizar todos los procesos
   MPI_Barrier(MPI_COMM_WORLD);
-
+  // Calcular y reducir el tiempo total de ejecución
   auto program_end_time = std::chrono::high_resolution_clock::now();
   std::chrono::duration<double> program_duration = program_end_time -
     program_start_time;
@@ -148,7 +153,7 @@ int main(int argc, char *argv[]) {
 
   MPI_Reduce(&local_duration, &total_duration, 1, MPI_DOUBLE, MPI_MAX, 0,
     MPI_COMM_WORLD);
-
+  // Imprimir el tiempo de ejecución y los mensajes si es el proceso principal
   if (process_number == 0) {
     std::cout << "Total execution time: " << total_duration <<
       " seconds." << std::endl;
@@ -173,27 +178,32 @@ int main(int argc, char *argv[]) {
       return EXIT_FAILURE;
     }
   }
-
+  // Finalizar MPI
   MPI_Finalize();
   return EXIT_SUCCESS;
 }
 
 int receiveStates(std::vector<SimulationInfo_t>& simulationInfo) {
+  // declaracion de variables
   int total_simulations = simulationInfo.size();
   int process_count;
   MPI_Comm_size(MPI_COMM_WORLD, &process_count);
-
+  // Calcular cuántas simulaciones se asignan a cada proceso
   int simulations_per_process = (total_simulations + process_count - 1) /
     process_count;
   int error = EXIT_SUCCESS;
-
+  // Para cada proceso fuente desde 1 hasta process_count - 1
   for (int source = 1; source < process_count; ++source) {
+    // Calcular el índice de inicio y fin de las simulaciones
+    // asignadas a este proceso
     int start_index = source * simulations_per_process;
     int end_index = std::min(start_index + simulations_per_process,
       total_simulations);
     for (int i = start_index; i < end_index; ++i) {
+      // Recibir el estado de la simulación del proceso fuente
       if (MPI_Recv(&simulationInfo[i].state, 1, MPI_UINT64_T, source, 0,
         MPI_COMM_WORLD, MPI_STATUS_IGNORE) != MPI_SUCCESS) {
+        // Si hay un error al recibir, imprimir un mensaje de error
         std::cerr << "Error: Unable to receive state count from process "
           << source << std::endl;
         error = EXIT_FAILURE;

@@ -92,7 +92,7 @@ Despues de realzar las pruebas, con el `job010.txt` se obtuvieron los siguientes
 |-----------|-----------|---------|--------------|---------|------------|
 | job010    | Serial    | 1       | 1645.44      | 1.00    | 1.00       |
 | job010    | OMP       | 8       | 597.73       | 2.75    | 0.34       |
-| job010    | MPI       | 1       | 2036.13      | 0.81    | 0.81       |
+| job010    | MPI       | 1       | 2036.13      | 0.81    | 0.10       |
 | job010    | MPI-OMP   | 8       | 609.55       | 2.70    | 0.34       |
 
 ### Análisis del Gráfico de Comparación de Rendimiento
