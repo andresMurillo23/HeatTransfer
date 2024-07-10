@@ -36,7 +36,7 @@ make
 En caso de querer correr el programa con una entrada especifica debe ser de la siguiente forma:
 
 ```sh
-mpiexec -np 3 bin/heat_transfer_simulation_2.2 tests/job002/job002.txt
+mpiexec -np 3 bin/heat_transfer_simulation_hybrid tests/job002/job002.txt
 ```
 
 Para correr con mas procesos se debe sustituir el 3 por la cantidad que se quiera.
