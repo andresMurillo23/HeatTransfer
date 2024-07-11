@@ -51,6 +51,12 @@ El programa está diseñado para ser implementado en C++ y paralelizado usando t
 
 Para más detalles sobre la implementación y los experimentos realizados, se puede consultar el [enunciado del profesor Jeisson](https://jeisson.ecci.ucr.ac.cr/concurrente/2022b/proyectos/heat/).
 
+### Referencias
+
+Para la seccion de mpi fue necesario emplear codigo de serialziacion y deserializacion, el cual fue hecho a base de:
+
+ Stack Overflow En Español, (2016, Agosto 22). C++ puro en rutinas de serialización/deserialización. [https://es.stackoverflow.com/questions/21257/c-puro-en-rutinas-de-serializaci%C3%B3n-deserializaci%C3%B3n](https://es.stackoverflow.com/questions/21257/c-puro-en-rutinas-de-serializaci%C3%B3n-deserializaci%C3%B3n).
+
 ## Integrantes
 
 - **Autor:** ANDRES MURILLO MURILLO
